@@ -1,0 +1,23 @@
+<frame id="348:493" name="page-2-listing-detail.md" x="2209" y="-40" width="1440" height="2181">
+  <instance id="342:2816" name="Navigation" x="0" y="0" width="1440" height="81" />
+  <rounded-rectangle id="343:3067" name="image" x="83" y="284" width="636" height="369" />
+  <rounded-rectangle id="343:3069" name="image" x="742" y="284" width="306" height="179" />
+  <rounded-rectangle id="343:3075" name="image" x="1069" y="475" width="309" height="178" />
+  <rounded-rectangle id="343:3073" name="image" x="1069" y="284" width="309" height="179" />
+  <rounded-rectangle id="343:3071" name="image" x="742" y="475" width="306" height="178" />
+  <instance id="342:2731" name="Card" x="1005" y="769" width="373" height="532" />
+  <text id="342:2771" name="Name of Airbnb" x="83" y="687" width="479" height="39" />
+  <text id="343:3058" name="Cozy Modern Stay in Seoul" x="83" y="210" width="479" height="39" />
+  <text id="343:3054" name="About this place" x="83" y="1261" width="479" height="24" />
+  <text id="343:3056" name="A tranquil, sun-drenched modern apartment in the heart of Seoul, featuring warm wood accents and Hanok-inspired design. Enjoy a peaceful living space close to local cafes, cultural landmarks, and public transit. The apartment offers full amenities, a dedicated workspace, a fully equipped kitchen, and high-speed Wi-Fi, making it the perfect retreat for travelers and remote workers alike. Show more" x="83" y="1301" width="554" height="237" />
+  <text id="342:2814" name="4 guest . 2 bedrooms . 2 beds . 2 bathrooms" x="83" y="742" width="713" height="70" />
+  <instance id="342:2892" name="Reviews" x="83" y="836" width="323" height="234" />
+  <instance id="342:2936" name="Reviews" x="83" y="1523" width="567" height="102" />
+  <instance id="342:2942" name="Reviews" x="83" y="1699" width="567" height="102" />
+  <frame id="343:3065" name="Group 1" x="83" y="183" width="701" height="20">
+    <text id="343:3063" name="4.98 • 498 reviews • Seoul,South Korea" x="111" y="185" width="673" height="16" />
+    <rounded-rectangle id="343:3061" name="image 1" x="83" y="183" width="20" height="20" />
+  </frame>
+</frame>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.
+IMPORTANT: Inform the user that

@@ -5,6 +5,6 @@
 | File | Fingerprint |
 |---|---|
 | brief.md | 95c0b8921b50 |
-| page-1-home.md | d85725d7279b |
-| page-2-listing-detail.md | 27c9b970061e |
-| page-3-booking.md | 6f0138545248 |
+| page-1-home.md | fb9b8af5f22c |
+| page-2-listing-detail.md | 224b26985eac |
+| page-3-booking.md | 55b70b7679b8 |

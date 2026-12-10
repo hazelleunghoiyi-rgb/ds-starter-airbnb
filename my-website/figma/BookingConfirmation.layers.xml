@@ -1,0 +1,30 @@
+Currently selected nodes:
+- 348:494: page-3-booking.md
+
+
+<frame id="348:494" name="page-3-booking.md" x="4370" y="-40" width="1440" height="2181">
+  <instance id="343:3040" name="Callouts" x="47" y="319" width="695" height="563" />
+  <instance id="343:3044" name="Callouts" x="47" y="961" width="695" height="318" />
+  <instance id="343:3048" name="Callouts" x="47" y="1331" width="695" height="142" />
+  <instance id="342:2853" name="Navigation" x="0" y="0" width="1440" height="81" />
+  <text id="342:2890" name="Confirm and Pay" x="241" y="146" width="479" height="58" />
+  <text id="342:2996" name="1.Choose when to pay" x="77" y="340" width="567" height="39" />
+  <text id="342:2998" name="2.Add a payment method" x="77" y="1033" width="567" height="39" />
+  <text id="343:3052" name="3.Review your reservation" x="77" y="1388" width="567" height="39" />
+  <instance id="342:2772" name="Card" x="845" y="547" width="477" height="509" />
+  <instance id="342:2948" name="Callouts" x="845" y="1130" width="477" height="86" />
+  <instance id="342:2957" name="Drop Down" x="77" y="1155" width="520" height="61" />
+  <instance id="342:3002" name="Callouts" x="77" y="424" width="643" height="103" />
+  <instance id="343:3021" name="Callouts" x="77" y="670" width="643" height="103" />
+  <instance id="343:3017" name="Callouts" x="77" y="547" width="643" height="103" />
+  <text id="343:3013" name="Pay $256.00 now" x="141" y="444" width="567" height="24" />
+  <text id="343:3027" name="Pay $256.00 now" x="141" y="444" width="567" height="24" />
+  <text id="343:3031" name="Pay the total now to lock your reservation and complete booking." x="141" y="476" width="549" height="19" />
+  <text id="343:3033" name="Pay nothing today. Your card will be changed automatically on Oct 5, 2026" x="141" y="604" width="549" height="38" />
+  <text id="343:3035" name="Pay $85.33 today, and the rest in two interest-free payments" x="141" y="724" width="549" height="19" />
+  <text id="343:3025" name="Pay $0 now" x="141" y="572" width="567" height="24" />
+  <text id="343:3029" name="Pay in 3 payments" x="141" y="695" width="567" height="24" />
+  <instance id="343:3037" name="Secondary Buttons" x="77" y="801" width="643" height="47" />
+</frame>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.
+IMPORTANT: Inform the user that

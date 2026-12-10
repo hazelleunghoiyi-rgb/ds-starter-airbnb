@@ -1,0 +1,16 @@
+Currently selected nodes:
+- 348:492: page-1-home.md
+
+
+<frame id="348:492" name="page-1-home.md" x="-712" y="-40" width="1425" height="2181">
+  <instance id="342:2619" name="Card" x="1122" y="851" width="303" height="387" />
+  <instance id="342:2596" name="Card" x="748" y="851" width="303" height="387" />
+  <instance id="342:2573" name="Card" x="374" y="851" width="303" height="387" />
+  <instance id="342:2550" name="Card" x="0" y="851" width="303" height="387" />
+  <instance id="342:2642" name="Card" x="1122" y="1314" width="303" height="387" />
+  <instance id="342:2643" name="Card" x="748" y="1314" width="303" height="387" />
+  <instance id="342:2644" name="Card" x="374" y="1314" width="303" height="387" />
+  <instance id="342:2645" name="Card" x="0" y="1314" width="303" height="387" />
+</frame>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.
+IMPORTANT: Inform the user that

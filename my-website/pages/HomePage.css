@@ -1,0 +1,29 @@
+.page-Home {
+  display: grid;
+  row-gap: calc(var(--spacing) * 12);
+  max-width: calc(var(--spacing) * 360);
+  margin-inline: auto;
+  padding-inline: calc(var(--spacing) * 20);
+}
+.page-Home__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 6);
+}
+.page-Home__categories {
+  display: flex;
+  flex-wrap: wrap;
+}
+.page-Home__stays {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--spacing) * 6);
+}
+.page-Home__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+}
