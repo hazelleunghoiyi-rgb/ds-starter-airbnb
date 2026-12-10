@@ -1,4 +1,4 @@
-/** 카탈로그 전용 TypeScript 읽기 분석. 다른 파이프라인에는 compiler API를 로드하지 않는다. */
+/** 儦渣?諢溢 ? TypeScript ?赭萼 賱?. ?月斥 ???賄???compiler API諝?諢??? ???? */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
@@ -10,8 +10,8 @@ const hash = (value) => createHash("sha256").update(value).digest("hex");
 const sorted = (items) => [...items].sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
 const oneLine = (text) => String(text).replace(/\s+/g, " ").trim();
 const read = (path) => readFileSync(path, "utf8");
-const local = (root, path) => path === root || path.startsWith(root + sep);
-const slash = (path) => path.split(sep).join("/");
+const slash = (path) => path.split(sep).join("/"); const local = (root, path) => { const p = slash(resolve(path)).toLowerCase(), r = slash(resolve(root)).toLowerCase(); return p === r || p.startsWith(r + "/"); };
+
 const digestFiles = (root, paths) => hash(JSON.stringify(sorted(paths).map((p) => [slash(relative(root, p)), read(p)])));
 
 export async function loadCatalogTypescript() {
@@ -83,7 +83,7 @@ function reviewState(row, record, starter) {
       return Array.isArray(options) && options.includes(value);
     })
     && Array.isArray(scope.states) && scope.states.length > 0 && scope.states.every(text);
-  // 검수 범위가 나뉘기 전의 평면 기록은 두 검수 범위의 기존 근거로 읽으며 디스크에서 변환하지 않는다.
+  // 窶??貒?穈 ??篣??? ?庖 篣圉?? ??窶??貒???篣域● 篞澎掠諢??趣諰???科???貐??鴔 ????
   const split = record?.reviewVersion === 2;
   const behavior = split ? record.behavior : record;
   const visual = split ? record.visual : record;
@@ -109,7 +109,7 @@ function reviewState(row, record, starter) {
     behavior: behavioral, visual: appearance, reason: behavioral.reason + (appearance.status === "needs_review" ? "; " + appearance.reason : "") };
 }
 
-/** 디스크 수정 없이 현재 공개 API와 검수 상태를 계산한다. */
+/** ????? ? ? 窸虛? API? 窶????諝?窸?. */
 export async function buildCatalog(root, { typescriptLoader = loadCatalogTypescript } = {}) {
   root = resolve(root);
   const ts = await typescriptLoader();
@@ -140,7 +140,7 @@ export async function buildCatalog(root, { typescriptLoader = loadCatalogTypescr
         if (!output.endsWith(" ")) output += " ";
       } else output += scanner.getTokenText();
     }
-    return output.trim(); // 리터럴 내부의 공백은 토큰 원문 그대로 보존한다.
+    return output.trim(); // 謔秒???渠???窸蛟停? ? ?爰 篞賈?諢?貐渥●?.
   };
   const symbolAt = (node) => {
     let s = checker.getSymbolAtLocation(node);
@@ -149,7 +149,7 @@ export async function buildCatalog(root, { typescriptLoader = loadCatalogTypescr
   };
   const resolveImport = (from, spec) => {
     const module = ts.resolveModuleName(spec, from, options, ts.sys).resolvedModule;
-    if (module && local(root, module.resolvedFileName) && !module.resolvedFileName.includes(`${sep}node_modules${sep}`)) return module.resolvedFileName;
+    if (module && local(root, module.resolvedFileName) && !slash(module.resolvedFileName).includes("/node_modules/")) return resolve(module.resolvedFileName);
     const asset = resolve(dirname(from), spec);
     if ((spec.startsWith(".") || from.endsWith(".css")) && existsSync(asset) && local(root, asset)) return asset;
     return null;
@@ -160,7 +160,7 @@ export async function buildCatalog(root, { typescriptLoader = loadCatalogTypescr
     const follow = (path, spec) => {
       const found = resolveImport(path, spec);
       if (found) visit(found);
-      else if (spec.startsWith(".") || spec.startsWith("@/")) problems.push(`Cannot resolve imported file: ${slash(relative(root, path))} → ${spec}`);
+      else if (spec.startsWith(".") || spec.startsWith("@/")) problems.push(`Cannot resolve imported file: ${slash(relative(root, path))} ??${spec}`);
     };
     const visit = (path) => {
       if (files.has(path)) return;
@@ -203,7 +203,7 @@ export async function buildCatalog(root, { typescriptLoader = loadCatalogTypescr
       const value = exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported;
       if (!(value.flags & ts.SymbolFlags.Value) || (!/^[A-Z]/.test(exported.name) && exported.name !== "default")) continue;
       const declaration = value.valueDeclaration ?? value.declarations?.[0];
-      const row = { name: exported.name === "default" ? dirname(entry).split(sep).pop() : exported.name, exportKind: exported.name === "default" ? "default" : "named", importPath: `@/${slash(relative(join(root, "src"), dirname(entry)))}`, source: slash(relative(root, entry)), role: "역할 미기록", notes: "", props: [], native: [], nativeScopeOptions: {}, shapes: [], problems: [], checks: { status: "not_run", results: [] } };
+      const row = { name: exported.name === "default" ? dirname(entry).split(sep).pop() : exported.name, exportKind: exported.name === "default" ? "default" : "named", importPath: `@/${slash(relative(join(root, "src"), dirname(entry)))}`, source: slash(relative(root, entry)), role: "?厝? 諯資萼諢?, notes: "", props: [], native: [], nativeScopeOptions: {}, shapes: [], problems: [], checks: { status: "not_run", results: [] } };
       const fail = (message) => { if (!row.problems.includes(message)) row.problems.push(message); };
       const typeFiles = new Set();
       const shapeNodes = new Map();
@@ -223,11 +223,11 @@ export async function buildCatalog(root, { typescriptLoader = loadCatalogTypescr
           const name = target.getText().split(".").pop();
           const symbol = symbolAt(target);
           const declarations = symbol?.declarations ?? [];
-          const defs = declarations.filter((d) => local(root, d.getSourceFile().fileName) && !d.getSourceFile().fileName.includes(`${sep}node_modules${sep}`));
+          const defs = declarations.filter((d) => local(root, d.getSourceFile().fileName) && !slash(d.getSourceFile().fileName).includes("/node_modules/"));
           if (reactDeclaration(symbol) && (reactNames.has(name) || /^(?:\w*HTMLAttributes|HTMLAttributes|SVGProps)$/.test(name))) {
-            // React의 네이티브 속성/이벤트는 공통 상속 계약으로 표시하고 확장하지 않는다.
+            // React???木?圉? ?/?渠略?賈? 窸蛭 ?? 窸?潺? ???? ??? ????
           } else if (declarations.length && !defs.length && globals.has(name) && declarations.some((d) => /[/\\]typescript[/\\]lib[/\\]lib\./.test(d.getSourceFile().fileName))) {
-            // 표준 라이브러리의 알려진 자료형/유틸리티만 허용한다.
+            // ?? ?潰賳謔科? ?鴔??????謔秒諤???.
           } else if (defs.length) {
             if (ts.isQualifiedName(target) || ts.isPropertyAccessExpression(target)) fail(`local namespace types are not supported: ${print(target)}`);
             for (const def of defs) {
@@ -300,7 +300,7 @@ export async function buildCatalog(root, { typescriptLoader = loadCatalogTypescr
             row.native.push(print(node)); inspectType(node); return;
           }
           const def = symbol?.declarations?.find((d) => ts.isInterfaceDeclaration(d) || ts.isTypeAliasDeclaration(d));
-          if (!def || !local(root, def.getSourceFile().fileName) || def.getSourceFile().fileName.includes(`${sep}node_modules${sep}`)) { fail(`unsupported props declaration: ${print(node)}`); return; }
+          if (!def || !local(root, def.getSourceFile().fileName) || slash(def.getSourceFile().fileName).includes("/node_modules/")) { fail(`unsupported props declaration: ${print(node)}`); return; }
           if (seen.has(def)) { fail("props inherit from each other in a loop"); return; }
           const next = new Set([...seen, def]);
           typeFiles.add(def.getSourceFile().fileName);
@@ -340,7 +340,7 @@ export async function buildCatalog(root, { typescriptLoader = loadCatalogTypescr
       } else fail("cannot read the public component declaration");
       if (fn?.typeParameters?.length) fail("generic components are not supported");
       if (!fn || fn.parameters.length) collectProps(propsType);
-      // 리터럴 기본값만 확정한다. 함수 호출/locale/식의 결과를 실행하거나 추측하지 않는다.
+      // 謔秒??篣圉雩穈? ???. ?到? ?賄?/locale/?? 窶國頃諝??欠??掠??黺腹?? ????
       if (fn?.parameters[0] && ts.isObjectBindingPattern(fn.parameters[0].name)) {
         for (const binding of fn.parameters[0].name.elements) {
           if (!binding.initializer) continue;
@@ -383,7 +383,7 @@ export async function buildCatalog(root, { typescriptLoader = loadCatalogTypescr
       const ownCode = [...files].filter((p) => local(ownDir, p) && !p.endsWith(".css"));
       const ownCss = [...files].filter((p) => local(ownDir, p) && p.endsWith(".css"));
       const other = [...files].filter((p) => !local(ownDir, p));
-      // 외부 React/라이브러리 버전 변경도 기존 검수를 그대로 재사용하지 않는다.
+      // ?賈? React/?潰賳謔?貒? 貐窶趟? 篣域● 窶?未 篞賈?諢??科?拗?鴔 ????
       const lockfile = join(root, "pnpm-lock.yaml");
       if (existsSync(lockfile)) other.push(lockfile);
       row.dependencies = sorted(other.map((p) => slash(relative(root, p))));
@@ -399,8 +399,8 @@ export async function buildCatalog(root, { typescriptLoader = loadCatalogTypescr
 }
 
 const code = (text) => "`" + String(text).replaceAll("`", "&#96;").replaceAll("\n", " ") + "`";
-// "역할 미기록"은 docs.mjs가 비교하는 내부 표식이다. 값은 그대로 두고 출력에서만 영어로 보인다.
-const roleText = (role) => role === "역할 미기록" ? "(no role written)" : role;
+// "?厝? 諯資萼諢?? docs.mjs穈 赬??? ?渠? ???渠. 穈? 篞賈?諢??? 黺??諤??諢?貐渥??
+const roleText = (role) => role === "?厝? 諯資萼諢? ? "(no role written)" : role;
 export function renderCatalogSection(row) {
   const statement = row.exportKind === "default" ? `import ${row.name} from "${row.importPath}"` : `import { ${row.name} } from "${row.importPath}"`;
   const pageUse = !row.review.pageUse ? "blocked" : row.review.scopeMode === "public_api" ? "full public API" : "reviewed scope only";
